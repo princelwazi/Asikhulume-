@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asikhulume</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      color: #111827;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-top: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .post-button {
+      width: 100%;
+      background: #111827;
+      color: white;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #111827;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .username {
+      font-weight: bold;
+    }
+
+    .time {
+      color: #777;
+      font-size: 12px;
+    }
+
+    .content {
+      margin: 15px 0;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    .actions button {
+      flex: 1;
+      background: #f0f2f5;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Asikhulume 🇿🇦</h1>
+  <p>Connect • Share • Talk</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h3>Create a post</h3>
+
+    <textarea
+      id="postText"
+      placeholder="What's on your mind?"
+    ></textarea>
+
+    <button class="post-button" onclick="createPost()">
+      Post
+    </button>
+  </div>
+
+  <div id="feed">
+
+    <div class="card">
+
+      <div class="profile">
+        <div class="avatar">A</div>
+
+        <div>
+          <div class="username">Asikhulume</div>
+          <div class="time">Welcome</div>
+        </div>
+      </div>
+
+      <div class="content">
+        Welcome to Asikhulume! 🎉
+
+        This is the beginning of our new South African social media app.
+      </div>
+
+      <div class="actions">
+        <button onclick="likePost(this)">❤️ Like</button>
+
+        <button onclick="commentPost()">
+          💬 Comment
+        </button>
+
+        <button onclick="voiceComment()">
+          🎤 Voice
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+
+function createPost() {
+
+  const text =
+    document.getElementById("postText").value.trim();
+
+  if (text === "") {
+    alert("Please write something first.");
+    return;
+  }
+
+  const post = document.createElement("div");
+
+  post.className = "card";
+
+  post.innerHTML = `
+
+    <div class="profile">
+
+      <div class="avatar">A</div>
+
+      <div>
+        <div class="username">
+          Asikhulume User
+        </div>
+
+        <div class="time">
+          Just now
+        </div>
+      </div>
+
+    </div>
+
+    <div class="content"></div>
+
+    <div class="actions">
+
+      <button onclick="likePost(this)">
+        ❤️ Like
+      </button>
+
+      <button onclick="commentPost()">
+        💬 Comment
+      </button>
+
+      <button onclick="voiceComment()">
+        🎤 Voice
+      </button>
+
+    </div>
+  `;
+
+  post.querySelector(".content").textContent = text;
+
+  document
+    .getElementById("feed")
+    .prepend(post);
+
+  document.getElementById("postText").value = "";
+}
+
+
+function likePost(button) {
+
+  button.textContent = "❤️ Liked";
+
+}
+
+
+function commentPost() {
+
+  alert(
+    "Text comments will be connected to Supabase next."
+  );
+
+}
+
+
+function voiceComment() {
+
+  alert(
+    "Voice-note comments will be added next."
+  );
+
+}
+
+</script>
+
+</body>
+</html>
